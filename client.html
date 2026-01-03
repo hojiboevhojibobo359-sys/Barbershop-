@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarberShop Pro | Премиум стрижки</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0a0a;
+            --accent: #d4af37;
+            --light: #f5f5f5;
+            --gray: #8a8a8a;
+            --dark: #1a1a1a;
+            --transition: all 0.3s ease;
+            --radius: 12px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--primary);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 90px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            padding: 1.2rem 1.5rem;
+            text-align: center;
+            border-bottom: 2px solid var(--accent);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+        }
+
+        .shop-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .shop-tagline {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 0.3rem;
+            letter-spacing: 1px;
+        }
+
+        /* Main Content */
+        .content-container {
+            padding: 2rem 1.5rem;
+            animation: fadeIn 0.5s ease;
+            min-height: calc(100vh - 180px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* Home Page */
+        .hero-section {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(rgba(10,10,10,0.9), rgba(10,10,10,0.9)), 
+                        url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: var(--radius);
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--light);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        /* Catalog Styles */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .hairstyle-card {
+            background: var(--dark);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .hairstyle-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .hairstyle-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .hairstyle-info {
+            padding: 1.5rem;
+        }
+
+        .hairstyle-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .hairstyle-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--light);
+            margin: 1rem 0;
+        }
+
+        /* Services Styles */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: var(--dark);
+            padding: 2rem;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--accent);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateX(10px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .service-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .service-duration {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--accent);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        /* Booking Form */
+        .booking-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: var(--dark);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: var(--radius);
+            color: var(--light);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: var(--radius);
+            color: var(--light);
+            font-size: 1rem;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent) 0%, #b8941f 100%);
+            color: var(--primary);
+            border: none;
+            padding: 1.2rem 2.5rem;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: block;
+            width: 100%;
+            margin-top: 2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Success Message */
+        .success-message {
+            background: rgba(46, 204, 113, 0.1);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+            color: #2ecc71;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        /* Footer Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--dark);
+            border-top: 2px solid var(--accent);
+            display: flex;
+            justify-content: space-around;
+            padding: 1rem 0;
+            z-index: 1000;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--gray);
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            min-width: 70px;
+        }
+
+        .nav-item.active {
+            color: var(--accent);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .nav-item:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Masters Section */
+        .masters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .master-card {
+            background: var(--dark);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .master-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .master-photo {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .master-info {
+            padding: 1.5rem;
+        }
+
+        .master-name {
+            font-size: 1.4rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .master-specialty {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .master-experience {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--accent);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Schedule Styles */
+        .schedule-container {
+            background: var(--dark);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+
+        .day-schedule {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .day-schedule:last-child {
+            border-bottom: none;
+        }
+
+        .day-name {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--accent);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .shop-name {
+                font-size: 1.5rem;
+            }
+            
+            .content-container {
+                padding: 1.5rem 1rem;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .catalog-grid,
+            .services-grid,
+            .masters-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-form {
+                padding: 1.5rem;
+            }
+            
+            .bottom-nav {
+                padding: 0.8rem 0;
+            }
+            
+            .nav-icon {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 1rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-form {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="shop-name" id="shopName">BarberShop Pro</div>
+            <div class="shop-tagline" id="shopTagline">Искусство стрижки и бритья</div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="content-container" id="contentContainer">
+            <!-- Home content will be loaded here -->
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active" data-page="home">
+                <i class="nav-icon fas fa-home"></i>
+            </a>
+            <a href="#" class="nav-item" data-page="catalog">
+                <i class="nav-icon fas fa-cut"></i>
+            </a>
+            <a href="#" class="nav-item" data-page="services">
+                <i class="nav-icon fas fa-concierge-bell"></i>
+            </a>
+            <a href="#" class="nav-item" data-page="booking">
+                <i class="nav-icon fas fa-calendar-alt"></i>
+            </a>
+            <a href="#" class="nav-item" data-page="masters">
+                <i class="nav-icon fas fa-user-tie"></i>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        // Telegram Bot Configuration
+        const TELEGRAM_BOT_TOKEN = '8440732021:AAFymCO7wPYe52_ZOSX6_0TLSZhze8DfqhQ';
+        const TELEGRAM_CHAT_ID = '8438548019';
+        
+        // Load data from localStorage or use defaults
+        let appData = JSON.parse(localStorage.getItem('barbershopData')) || {
+            shopName: 'BarberShop Pro',
+            shopTagline: 'Искусство стрижки и бритья',
+            hairstyles: [
+                { id: 1, name: 'Классическая стрижка', price: 1200, image: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                { id: 2, name: 'Мужское каре', price: 1500, image: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                { id: 3, name: 'Бокс и полубокс', price: 1000, image: 'https://images.unsplash.com/photo-1567894340315-735d7c361db0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                { id: 4, name: 'Детская стрижка', price: 900, image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' }
+            ],
+            services: [
+                { id: 1, name: 'Стрижка машинкой', price: 800, duration: '30 мин', icon: 'fa-cut' },
+                { id: 2, name: 'Королевское бритье', price: 1500, duration: '45 мин', icon: 'fa-shaving-razor' },
+                { id: 3, name: 'Уход за бородой', price: 1200, duration: '40 мин', icon: 'fa-user' },
+                { id: 4, name: 'Тонирование волос', price: 2000, duration: '60 мин', icon: 'fa-paint-brush' },
+                { id: 5, name: 'Массаж головы', price: 700, duration: '20 мин', icon: 'fa-spa' },
+                { id: 6, name: 'Укладка', price: 600, duration: '15 мин', icon: 'fa-wind' }
+            ],
+            masters: [
+                { id: 1, name: 'Александр Волков', specialty: 'Топ-барбер', experience: '8 лет', photo: 'https://images.unsplash.com/photo-1562788869-4ed32648eb72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                { id: 2, name: 'Михаил Иванов', specialty: 'Бритьё и уход', experience: '6 лет', photo: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                { id: 3, name: 'Денис Смирнов', specialty: 'Детские стрижки', experience: '5 лет', photo: 'https://images.unsplash.com/photo-1599351431447-489cb6e3cc43?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' }
+            ],
+            schedule: {
+                'Пн-Пт': '9:00 - 21:00',
+                'Суббота': '10:00 - 20:00',
+                'Воскресенье': '11:00 - 18:00'
+            }
+        };
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            updateHeader();
+            loadPage('home');
+            setupNavigation();
+            
+            // Listen for data changes from admin panel
+            window.addEventListener('storage', function(e) {
+                if (e.key === 'barbershopData') {
+                    appData = JSON.parse(e.newValue);
+                    updateHeader();
+                    loadPage(getCurrentPage());
+                }
+            });
+        });
+
+        function updateHeader() {
+            document.getElementById('shopName').textContent = appData.shopName;
+            document.getElementById('shopTagline').textContent = appData.shopTagline;
+        }
+
+        function getCurrentPage() {
+            const activeNav = document.querySelector('.nav-item.active');
+            return activeNav ? activeNav.getAttribute('data-page') : 'home';
+        }
+
+        function setupNavigation() {
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    
+                    // Update active state
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Load page
+                    loadPage(page);
+                });
+            });
+        }
+
+        function loadPage(page) {
+            const container = document.getElementById('contentContainer');
+            
+            switch(page) {
+                case 'home':
+                    container.innerHTML = getHomePage();
+                    break;
+                case 'catalog':
+                    container.innerHTML = getCatalogPage();
+                    break;
+                case 'services':
+                    container.innerHTML = getServicesPage();
+                    break;
+                case 'booking':
+                    container.innerHTML = getBookingPage();
+                    break;
+                case 'masters':
+                    container.innerHTML = getMastersPage();
+                    break;
+            }
+        }
+
+        function getHomePage() {
+            return `
+                <div class="hero-section">
+                    <h1 class="hero-title">${appData.shopName}</h1>
+                    <p class="hero-subtitle">${appData.shopTagline}. Профессиональные стрижки, уход за бородой и королевское бритье в атмосфере настоящего мужского клуба.</p>
+                    
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <span class="stat-number">${appData.masters.length}+</span>
+                            <span class="stat-label">Профессиональных мастеров</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">${appData.hairstyles.length}+</span>
+                            <span class="stat-label">Видов стрижек</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">${appData.services.length}+</span>
+                            <span class="stat-label">Услуг</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">5★</span>
+                            <span class="stat-label">Рейтинг качества</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="page-title">Рабочие часы</h2>
+                <div class="schedule-container">
+                    ${Object.entries(appData.schedule).map(([day, hours]) => `
+                        <div class="day-schedule">
+                            <span class="day-name">${day}</span>
+                            <span>${hours}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function getCatalogPage() {
+            return `
+                <h2 class="page-title">Каталог причесок</h2>
+                <div class="catalog-grid">
+                    ${appData.hairstyles.map(style => `
+                        <div class="hairstyle-card">
+                            <img src="${style.image}" alt="${style.name}" class="hairstyle-image">
+                            <div class="hairstyle-info">
+                                <h3 class="hairstyle-name">${style.name}</h3>
+                                <div class="hairstyle-price">${style.price} ₽</div>
+                                <button class="submit-btn" style="margin-top: 1rem; padding: 0.8rem;" onclick="bookHairstyle(${style.id})">Записаться</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function getServicesPage() {
+            return `
+                <h2 class="page-title">Наши услуги</h2>
+                <div class="services-grid">
+                    ${appData.services.map(service => `
+                        <div class="service-card">
+                            <i class="service-icon fas ${service.icon}"></i>
+                            <h3 class="service-name">${service.name}</h3>
+                            <p>Профессиональный подход и качественные материалы</p>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem;">
+                                <span class="hairstyle-price">${service.price} ₽</span>
+                                <span class="service-duration">${service.duration}</span>
+                            </div>
+                            <button class="submit-btn" style="margin-top: 1rem; padding: 0.8rem;" onclick="bookService(${service.id})">Записаться</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function getBookingPage() {
+            const now = new Date();
+            const today = now.toISOString().split('T')[0];
+            
+            // Generate time slots
+            const timeSlots = [];
+            for (let hour = 9; hour <= 20; hour++) {
+                timeSlots.push(`${hour.toString().padStart(2, '0')}:00`);
+                if (hour < 20) timeSlots.push(`${hour.toString().padStart(2, '0')}:30`);
+            }
+            
+            return `
+                <h2 class="page-title">Онлайн запись</h2>
+                <form id="bookingForm" class="booking-form">
+                    <div class="form-group">
+                        <label class="form-label">Ваше имя *</label>
+                        <input type="text" class="form-input" id="clientName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Телефон *</label>
+                        <input type="tel" class="form-input" id="clientPhone" required placeholder="+7 (999) 123-45-67">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Дата *</label>
+                        <input type="date" class="form-input" id="bookingDate" required min="${today}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Время *</label>
+                        <select class="form-select" id="bookingTime" required>
+                            <option value="">Выберите время</option>
+                            ${timeSlots.map(time => `<option value="${time}">${time}</option>`).join('')}
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Мастер</label>
+                        <select class="form-select" id="bookingMaster">
+                            <option value="">Любой мастер</option>
+                            ${appData.masters.map(master => `<option value="${master.name}">${master.name}</option>`).join('')}
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Услуга</label>
+                        <select class="form-select" id="bookingService">
+                            <option value="">Выберите услугу</option>
+                            ${appData.services.map(service => `<option value="${service.name}">${service.name}</option>`).join('')}
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Комментарий</label>
+                        <textarea class="form-input" id="bookingComment" rows="3" placeholder="Ваши пожелания..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Записаться онлайн
+                    </button>
+                </form>
+                
+                <div id="successMessage" class="success-message">
+                    <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                    <h3>Запись успешно оформлена!</h3>
+                    <p>Мы отправили подтверждение в Telegram. Ожидайте звонка для подтверждения.</p>
+                </div>
+            `;
+        }
+
+        function getMastersPage() {
+            return `
+                <h2 class="page-title">Наши мастера</h2>
+                <div class="masters-grid">
+                    ${appData.masters.map(master => `
+                        <div class="master-card">
+                            <img src="${master.photo}" alt="${master.name}" class="master-photo">
+                            <div class="master-info">
+                                <h3 class="master-name">${master.name}</h3>
+                                <p class="master-specialty">${master.specialty}</p>
+                                <span class="master-experience">Опыт: ${master.experience}</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Booking functions
+        function bookHairstyle(hairstyleId) {
+            const hairstyle = appData.hairstyles.find(h => h.id === hairstyleId);
+            if (hairstyle) {
+                document.querySelector('[data-page="booking"]').click();
+                setTimeout(() => {
+                    document.getElementById('bookingService').value = hairstyle.name;
+                }, 100);
+            }
+        }
+
+        function bookService(serviceId) {
+            const service = appData.services.find(s => s.id === serviceId);
+            if (service) {
+                document.querySelector('[data-page="booking"]').click();
+                setTimeout(() => {
+                    document.getElementById('bookingService').value = service.name;
+                }, 100);
+            }
+        }
+
+        // Handle form submission
+        document.addEventListener('submit', function(e) {
+            if (e.target.id === 'bookingForm') {
+                e.preventDefault();
+                
+                const bookingData = {
+                    name: document.getElementById('clientName').value,
+                    phone: document.getElementById('clientPhone').value,
+                    date: document.getElementById('bookingDate').value,
+                    time: document.getElementById('bookingTime').value,
+                    master: document.getElementById('bookingMaster').value || 'Любой мастер',
+                    service: document.getElementById('bookingService').value || 'Не указано',
+                    comment: document.getElementById('bookingComment').value || 'Без комментариев',
+                    timestamp: new Date().toLocaleString('ru-RU')
+                };
+                
+                sendToTelegram(bookingData);
+                
+                // Show success message
+                document.getElementById('bookingForm').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+                
+                // Reset form
+                setTimeout(() => {
+                    document.getElementById('bookingForm').reset();
+                    document.getElementById('bookingForm').style.display = 'block';
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 5000);
+            }
+        });
+
+        // Send booking to Telegram
+        function sendToTelegram(booking) {
+            const message = `📅 НОВАЯ ЗАПИСЬ в ${appData.shopName}
+            
+👤 Клиент: ${booking.name}
+📞 Телефон: ${booking.phone}
+📅 Дата: ${booking.date}
+⏰ Время: ${booking.time}
+✂️ Услуга: ${booking.service}
+👨‍🎨 Мастер: ${booking.master}
+💬 Комментарий: ${booking.comment}
+
+🕐 Запись создана: ${booking.timestamp}`;
+
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+            
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    chat_id: TELEGRAM_CHAT_ID,
+                    text: message,
+                    parse_mode: 'HTML'
+                })
+            }).catch(error => console.error('Telegram error:', error));
+        }
+    </script>
+</body>
+</html>
